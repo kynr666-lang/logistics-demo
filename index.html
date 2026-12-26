@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Меридиан Логистика — Грузоперевозки по РФ и СНГ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070708;
+      --surface: #111215;
+      --card: rgba(16, 17, 21, 0.88);
+      --text: #f8fafc;
+      --muted: #b4bac4;
+      --line: rgba(250, 204, 21, 0.22);
+      --line-soft: rgba(255, 255, 255, 0.12);
+      --yellow: #facc15;
+      --yellow-2: #eab308;
+      --yellow-ink: #09090b;
+      --ok: #22c55e;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1180px, 92vw);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 7, 8, 0.84);
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      font-size: 1.08rem;
+    }
+
+    .brand-mark {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      background: var(--yellow);
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.65);
+      transform: rotate(45deg);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 26px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .nav-links a:hover { color: var(--yellow); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-yellow {
+      background: linear-gradient(135deg, var(--yellow), var(--yellow-2));
+      color: var(--yellow-ink);
+      box-shadow: 0 10px 28px rgba(250, 204, 21, 0.25);
+    }
+
+    .btn-yellow:hover { filter: brightness(1.06); }
+
+    .btn-dark {
+      background: rgba(15, 16, 19, 0.78);
+      border-color: var(--line);
+      color: var(--text);
+    }
+
+    .btn-dark:hover { border-color: var(--yellow); color: var(--yellow); }
+
+    /* Hero with Earth */
+    .hero {
+      position: relative;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      padding: 72px 0 60px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 76% 42%, rgba(250, 204, 21, 0.14), transparent 42%),
+        linear-gradient(90deg, rgba(7, 7, 8, 0.92) 0%, rgba(7, 7, 8, 0.68) 50%, rgba(7, 7, 8, 0.28) 100%),
+        url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2200&q=90") center / cover no-repeat;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 34px;
+      align-items: end;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: var(--yellow);
+      font-size: 0.84rem;
+      font-weight: 600;
+margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.25rem, 4.8vw, 3.85rem);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      font-weight: 900;
+      margin-bottom: 18px;
+    }
+
+    h1 span { color: var(--yellow); }
+
+    .hero p {
+      color: #e2e8f0;
+      font-size: 1.06rem;
+      max-width: 580px;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 630px;
+    }
+
+    .stat {
+      background: rgba(12, 13, 16, 0.84);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: var(--yellow);
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .hero-card {
+      background: rgba(13, 14, 18, 0.9);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-card h3 { font-size: 1.1rem; margin-bottom: 6px; }
+    .hero-card .sub { color: var(--muted); font-size: 0.86rem; margin-bottom: 16px; }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 5px; }
+    .field input, .field select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line-soft);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-size: 0.94rem;
+      outline: none;
+    }
+    .field select option { background: #111215; color: var(--text); }
+    .field input:focus, .field select:focus { border-color: var(--yellow); }
+
+    .calc-out {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 13px 14px;
+      border-radius: 10px;
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      margin: 14px 0;
+    }
+
+    .calc-out strong { font-size: 1.28rem; color: var(--yellow); font-weight: 900; }
+
+    /* Sections */
+    section { padding: 84px 0; position: relative; }
+
+    .sec-services {
+      background:
+        linear-gradient(180deg, #070708 0%, rgba(7, 7, 8, 0.86) 22%, rgba(7, 7, 8, 0.86) 78%, #070708 100%),
+        url("https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=2000&q=85") center / cover no-repeat;
+    }
+
+    .sec-reviews {
+      background:
+        linear-gradient(180deg, #070708 0%, rgba(7, 7, 8, 0.88) 22%, rgba(7, 7, 8, 0.88) 78%, #070708 100%),
+        url("https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=2000&q=85") center / cover no-repeat;
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 34px;
+      flex-wrap: wrap;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(1.75rem, 3.3vw, 2.55rem);
+      letter-spacing: -0.025em;
+      font-weight: 900;
+      line-height: 1.12;
+    }
+
+    .sec-head h2 span { color: var(--yellow); }
+
+    .sec-head p {
+      color: var(--muted);
+      max-width: 470px;
+      font-size: 0.96rem;
+    }
+
+    /* Services with Trucks */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      position: relative;
+      min-height: 300px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--line-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px;
+      isolation: isolate;
+    }
+
+    .service-card:hover { border-color: var(--yellow); }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+background: var(--bg-img) center / cover no-repeat;
+      z-index: -2;
+      transition: transform 0.5s ease;
+    }
+
+    .service-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 7, 8, 0.14) 0%, rgba(7, 7, 8, 0.84) 64%, rgba(7, 7, 8, 0.97) 100%);
+      z-index: -1;
+    }
+
+    .service-card:hover::before { transform: scale(1.05); }
+
+    .service-tag {
+      align-self: flex-start;
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--yellow);
+      color: var(--yellow-ink);
+      margin-bottom: 12px;
+    }
+
+    .service-card h3 { font-size: 1.35rem; margin-bottom: 8px; }
+    .service-card p { color: #dce2ea; font-size: 0.94rem; margin-bottom: 12px; }
+    .service-meta { font-size: 0.85rem; color: var(--muted); }
+
+    /* Fleet Banner */
+    .fleet-strip {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      padding: 44px 36px;
+      background:
+        linear-gradient(90deg, rgba(7, 7, 8, 0.95) 0%, rgba(7, 7, 8, 0.78) 58%, rgba(7, 7, 8, 0.36) 100%),
+        url("https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=2000&q=85") center / cover no-repeat;
+      display: grid;
+      grid-template-columns: 1.3fr auto;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .fleet-strip h3 { font-size: 1.65rem; margin-bottom: 8px; }
+    .fleet-strip p { color: #e2e8f0; max-width: 610px; }
+
+    /* Ratings & Reviews */
+    .rating-summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .rating-box {
+      background: var(--card);
+      border: 1px solid var(--line-soft);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .rating-score { font-size: 1.7rem; font-weight: 900; color: var(--yellow); }
+    .rating-platform { font-weight: 700; }
+    .rating-sub { color: var(--muted); font-size: 0.85rem; }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .review-card {
+      background: var(--card);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .stars { color: var(--yellow); letter-spacing: 2px; font-size: 0.95rem; margin-bottom: 10px; }
+    .review-card p { color: #e2e8f0; font-size: 0.94rem; }
+    .author { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line-soft); padding-top: 12px; font-size: 0.86rem; }
+    .author strong { display: block; color: var(--text); }
+    .author span { color: var(--muted); }
+    .verified { color: var(--ok); font-weight: 700; font-size: 0.8rem; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 36px 0 48px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      background: #070708;
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: min(460px, 100%);
+      background: #111215;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+    .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.close-btn { background: none; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; }
+
+    @media (max-width: 920px) {
+      .hero-grid, .services-grid, .rating-summary, .reviews-grid, .fleet-strip {
+        grid-template-columns: 1fr;
+      }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-mark"></span>
+        <span>Меридиан <span style="color:var(--yellow)">Логистика</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#services">Услуги</a>
+        <a href="#reviews">Отзывы и рейтинг</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <button class="btn btn-yellow" onclick="openModal()">Рассчитать рейс</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">GPS-трекинг 24/7 • Страхование до 10 млн ₽</div>
+          <h1>Грузоперевозки и <span>логистика</span> без простоев</h1>
+          <p>
+            Магистральные фуры, сборные паллеты и рефрижераторы по России и СНГ. Фиксируем ставку до выезда, ведём груз до выгрузки и закрываем рейс документами.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-yellow" onclick="openModal()">Оставить заявку</button>
+            <a class="btn btn-dark" href="#services">Смотреть услуги</a>
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <strong>99,2%</strong>
+              <span>Доставок точно в срок</span>
+            </div>
+            <div class="stat">
+              <strong>140+</strong>
+              <span>Еврофур и рефов</span>
+            </div>
+            <div class="stat">
+              <strong>18 мин</strong>
+              <span>Расчёт ставки</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h3>Экспресс-прикидка ставки</h3>
+          <p class="sub">Ориентировочный расчёт по дистанции и весу</p>
+          <div class="field">
+            <label for="km">Расстояние, км</label>
+            <input id="km" type="number" value="1200" min="50" step="50" />
+          </div>
+          <div class="field">
+            <label for="tons">Вес груза, тонн</label>
+            <input id="tons" type="number" value="12" min="0.5" step="0.5" />
+          </div>
+          <div class="field">
+            <label for="transport">Тип транспорта</label>
+            <select id="transport">
+              <option value="1.0">Тентованная еврофура (82–92 м³)</option>
+              <option value="1.18">Рефрижератор (-20…+20 °C)</option>
+              <option value="0.72">Малотоннажник / сборный борт</option>
+            </select>
+          </div>
+          <div class="calc-out">
+            <span>От</span>
+            <strong id="calcPrice">98 400 ₽</strong>
+          </div>
+          <button class="btn btn-yellow" style="width:100%" onclick="openModal()">Зафиксировать ставку</button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services" class="sec-services">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <h2>Ключевые <span>направления</span></h2>
+          </div>
+          <p>Подбираем фуру или сборный борт под тоннаж, температуру и окно приёмки.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card" style="--bg-img: url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1400&q=85');">
+            <span class="service-tag">FTL • Еврофура</span>
+            <h3>Магистральные перевозки</h3>
+            <p>Выделенные 20-тонники без перегрузок в пути для опта, стройматериалов и оборудования.</p>
+            <div class="service-meta">Подача от 3 часов • ЭДО / УПД</div>
+          </article>
+<article class="service-card" style="--bg-img: url('https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1400&q=85');">
+            <span class="service-tag">LTL • Сборные</span>
+            <h3>Консолидация и доставка до двери</h3>
+            <p>Объединяем паллеты на терминалах, чтобы вы не платили за пустой кузов.</p>
+            <div class="service-meta">От 50 кг • Фотоотчёт при приёмке</div>
+          </article>
+
+          <article class="service-card" style="--bg-img: url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=85');">
+            <span class="service-tag">Реф • Терморежим</span>
+            <h3>Температурная логистика</h3>
+            <p>Рефрижераторы с контролем температуры и выгрузкой логов для продуктов и фармы.</p>
+            <div class="service-meta">От -25 °C до +25 °C • Санитарные паспорта</div>
+          </article>
+
+          <article class="service-card" style="--bg-img: url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1400&q=85');">
+            <span class="service-tag">Склад • ВЭД</span>
+            <h3>Ответственное хранение и кросс-докинг</h3>
+            <p>Приём, паллетирование, маркировка и отправка по межрегиональным маршрутам.</p>
+            <div class="service-meta">WMS-учёт • Таможенные партнёры</div>
+          </article>
+        </div>
+
+        <div class="fleet-strip" style="margin-top: 24px;">
+          <div>
+            <h3>Собственный парк и проверенные тягачи</h3>
+            <p>Контролируем водителей на трассе, предупреждаем о задержках и закрываем рейсы без скрытых доплат.</p>
+          </div>
+          <button class="btn btn-yellow" onclick="openModal()">Запросить договор</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="sec-reviews">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <h2>Отзывы и <span>рейтинги</span></h2>
+          </div>
+          <p>Оценки по завершённым рейсам с производственными компаниями и селлерами.</p>
+        </div>
+
+        <div class="rating-summary">
+          <div class="rating-box">
+            <div>
+              <div class="rating-platform">Яндекс Карты</div>
+              <div class="rating-sub">312 оценок</div>
+            </div>
+            <div class="rating-score">4.9 ★</div>
+          </div>
+          <div class="rating-box">
+            <div>
+              <div class="rating-platform">Авито Профи</div>
+              <div class="rating-sub">184 отзыва</div>
+            </div>
+            <div class="rating-score">5.0 ★</div>
+          </div>
+          <div class="rating-box">
+            <div>
+              <div class="rating-platform">2ГИС</div>
+              <div class="rating-sub">229 оценок</div>
+            </div>
+            <div class="rating-score">4.9 ★</div>
+          </div>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p>«Возим металлопрокат и крепёж между Уралом, Поволжьем и Москвой. Фуру подают вовремя, документы без ошибок».</p>
+            </div>
+            <div class="author">
+              <div>
+                <strong>Алексей Громов</strong>
+                <span>Снабжение, «УралМетиз»</span>
+              </div>
+              <span class="verified">✓ Проверено</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p>«Спасли поставку на маркетплейс перед распродажей: за сутки собрали 18 паллет и довезли без срыва слота».</p>
+            </div>
+            <div class="author">
+              <div>
+                <strong>Марина Соколова</strong>
+                <span>Операционный директор, «NordHome»</span>
+              </div>
+              <span class="verified">✓ Проверено</span>
+</div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p>«Честная ставка без накруток на выгрузке. Рефрижератор держал +4 °C на всём плече, термограмму прислали сразу».</p>
+            </div>
+            <div class="author">
+              <div>
+                <strong>Дмитрий Волков</strong>
+                <span>Коммерческий директор, «АгроПоток»</span>
+              </div>
+              <span class="verified">✓ Проверено</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacts">
+    <div class="container footer-row">
+      <div>
+        <strong style="color: var(--yellow);">Меридиан Логистика</strong> • Диспетчерская 24/7: +7 (800) 555-01-94
+      </div>
+      <div>
+        <a href="https://t.me/" target="_blank" rel="noreferrer" style="margin-right:16px;">Telegram</a>
+        <a href="https://wa.me/" target="_blank" rel="noreferrer">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-top">
+        <h3 id="modalTitle">Заявка на перевозку</h3>
+        <button class="close-btn" onclick="closeModal()" aria-label="Закрыть">&times;</button>
+      </div>
+      <form onsubmit="submitLead(event)">
+        <div class="field">
+          <label for="name">Ваше имя или компания</label>
+          <input id="name" required placeholder="Например, ООО «Вектор»" />
+        </div>
+        <div class="field">
+          <label for="phone">Телефон или Telegram</label>
+          <input id="phone" required placeholder="+7 (999) 000-00-00" />
+        </div>
+        <div class="field">
+          <label for="route">Маршрут и груз</label>
+          <input id="route" placeholder="Екатеринбург — Москва, 10 т, паллеты" />
+        </div>
+        <button class="btn btn-yellow" style="width:100%; margin-top:6px;" type="submit">Отправить запрос</button>
+        <p id="formStatus" style="margin-top:12px; font-size:0.88rem; color:#86efac;"></p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const kmEl = document.getElementById("km");
+    const tonsEl = document.getElementById("tons");
+    const trEl = document.getElementById("transport");
+    const outEl = document.getElementById("calcPrice");
+
+    function updateCalc() {
+      const km = Math.max(50, Number(kmEl.value) || 0);
+      const tons = Math.max(0.5, Number(tonsEl.value) || 0);
+      const mult = Number(trEl.value) || 1;
+      const base = (km * 62 + tons * 1950) * mult;
+      const rounded = Math.round(base / 100) * 100;
+      outEl.textContent = rounded.toLocaleString("ru-RU") + " ₽";
+    }
+
+    [kmEl, tonsEl, trEl].forEach((el) => el.addEventListener("input", updateCalc));
+    updateCalc();
+
+    const modal = document.getElementById("modal");
+    function openModal() { modal.classList.add("open"); }
+    function closeModal() { modal.classList.remove("open"); }
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+
+    function submitLead(e) {
+      e.preventDefault();
+      document.getElementById("formStatus").textContent =
+        "Заявка зафиксирована (демо-форма). Для реальной отправки подключи Telegram-бота или форму.";
+    }
+  </script>
+</body>
+</html>
